@@ -1,0 +1,1 @@
+The main function (main.js) is the function triggered by the setinterval (Used to run the code repeatedly, basically as fast as it can). The main function contains the step timer, and contains the basic input handling. Subsequent functions are triggered from the main function.
