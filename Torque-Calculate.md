@@ -1,0 +1,1 @@
+The torque calculations are done as follows:
