@@ -1,6 +1,9 @@
 The torque calculations are done as follows:
 ***
-RegenTorque: Take MG1 torque and subtract 350, then divide it by MG1RPM/500. Take this and if the number you get is below 0 you set RegenTorque to 0, otherwise you set RegenTorque to the number you get by doing the calculation above.
+RegenTorque: 
+1. Take MG1 torque and subtract 350
+2. Divide the number above by MG1RPM/500. 
+3. If number you get is below 0, set RegenTorque to 0; otherwise set RegenTorque to the number you get by doing the calculation above.
 ***
 MG1Torque: 
 * MG1RPM: multiply Speed by 130. (This is a pile of shit and needs to be redone but it might be somewhat accurate) 
