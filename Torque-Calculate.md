@@ -11,4 +11,6 @@ MG1Torque:
 
 ***
 
-WheelTorque: This calculation is an amazingly efficiently lazy way of getting a lot of shit done; it is also a fucking hack that can behave unpredictably given unexpected values (negative speeds cause the car to do random shit like accelerating to the speed of light). This function basically implements the braking, propulsion force, and resistance all into the wheels. The resistance thing is a real fucking hack as for example the aerodynamic resistance is all implemented at the WHEELS (Probably the most efficient way to do it given the cluster fuck that would be having another instant acceleration calculator.
+WheelTorque: This calculation is an amazingly efficiently lazy way of getting a lot of shit done; it is also a fucking hack that can behave unpredictably given unexpected values (negative speeds cause the car to do random shit like accelerating to the speed of light). This function basically implements the braking, propulsion force, and resistance all into the wheels. The resistance thing is a real fucking hack as for example the aerodynamic resistance is all implemented at the WHEELS (Probably the most efficient way to do it given the cluster fuck that would be having another instant acceleration calculator. How it works:
+1. Calculate the total torque the propulsion unit is generating before gear reduction (this vairable will be called TO BE DETERMINED), add MG1TorqueOutput to EngineTorqueOutput to get this variable.
+2. Calculate the torque at the wheels
