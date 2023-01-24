@@ -2,12 +2,11 @@ The torque calculations are done as follows:
 ***
 RegenTorque: Take MG1 torque and subtract 350, then divide it by MG1RPM/500. Take this and if the number you get is below 0 you set RegenTorque to 0, otherwise you set RegenTorque to the number you get by doing the calculation above.
 ***
-MG1Torque: First, you calculate MG1RPM, this is done by multiplying Speed by 130. (This is a pile of shit and needs to be redone but it might be somewhat accurate) Next, you have to calculate the max amount of torque MG1 can output. This is done by multiplying 9.5448 with EngineGeneration plus BatteryMaxPowerDraw, then you divide the product by MG1RPM. If the result is 314 or greater, MG1TorqueLimit will be set to 314, otherwise you set MG1TorqueLimit to the result of the calculations above. This needs to be done because the car could literaly output unlimited fucking torque when you start out due to the universe being a bitch, and me being too lazy to implement ANY form of motor efficency calculations (Electric motors are absolute SHIT at converting electricity to useable power at low speeds). The other thing is some bullshit that just calulates a simple curve that as far as I remember is only used for the accelerator pedal to torque demand.
-  if (314 >= (9.5488 * 134972) / MG1RPM) {
-    MG1Torque = (9.5488 * 134972) / MG1RPM;
-  } else {
-    MG1Torque = 314;
-  }
+MG1Torque: 
+* MG1RPM: multiply Speed by 130. (This is a pile of shit and needs to be redone but it might be somewhat accurate) 
+* MG1TorqueLimit: This is done by multiply 9.5448 with EngineGeneration plus BatteryMaxPowerDraw, then you divide the product by MG1RPM. If the result is 314 or greater, MG1TorqueLimit will be set to 314, otherwise you set MG1TorqueLimit to the result of the calculations above. This needs to be done because the car could literally output unlimited fucking torque when you start out due to the universe being a bitch, and me being too lazy to implement ANY form of motor efficiency calculations (Electric motors are absolute SHIT at converting electricity to useable power at low speeds).
+* MG1Torque: Multiply 9.5488 with 134972, take this number and divide it by MG1RPM. If the number you get is smaller than 314, set MG1Torque to the number you just got, otherwise set MG1Torque to 314. The other thing is some bullshit that just calculates a simple curve that as far as I remember is only used for the accelerator pedal to torque demand.
+
 
 
 ***
