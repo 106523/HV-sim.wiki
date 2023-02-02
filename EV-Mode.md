@@ -1,0 +1,3 @@
+EV mode is called upon whenever a situation comes about where the engine is off. This can be in the scenario of the battery reaching the target SOC and therefore shutting the engine off to enter a brief period of charge depletion operation. It will also be used when the vehicle is in charge deplete mode. The function of EV mode is relatively simple:
+1. Tells the rest of the program that the engine isn't doing shit
+2. Meets the torque demand without starting the engine (even in the event where the battery alone isn't able to meet the power demand)
